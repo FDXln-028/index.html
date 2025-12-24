@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>praktik js </title>
+	</head>
+		<body>
+			<script>
+let jumlahTransaksi = 2 
+let transaksiAkhir = [];
+
+let totalTransaksi = 0;
+let totalDiskon = 0;
+let totalPembayaranAkhir = 0;
+
+for (let d = 0; d < jumlahTransaksi; d++) {
+
+  let jenisBaju = prompt('masukan baju apa yang akan dibeli:');
+  let hargaSatuan = parseFloat(prompt('masukan harga baju:'));
+  let jumlahBajuYangDiBeli = parseInt(prompt('berapa jumlah baju yang dibeli:'));
+  let sesiPembelian = prompt('sesi pembelian (pagi / siang / malam):');
+
+  let totalHargaTransaksi = hargaSatuan * jumlahBajuYangDiBeli;
+  let diskon = 0;
+
+  // ================= IF ELSE DISKON =================
+  if (sesiPembelian === "pagi") {
+
+    if (jumlahBajuYangDiBeli <= 10) {
+      diskon = 0;
+
+    } else if (jumlahBajuYangDiBeli <= 20) {
+      let diskon1 = 10 * hargaSatuan * 0.05;
+      let sisa = jumlahBajuYangDiBeli - 10;
+      let diskon2 = sisa * hargaSatuan * 0.10;
+      diskon = diskon1 + diskon2;
+
+    } else {
+      let diskon1 = 10 * hargaSatuan * 0.07;
+      let diskon2 = 10 * hargaSatuan * 0.15;
+      let sisa = jumlahBajuYangDiBeli - 20;
+      let diskon3 = sisa * hargaSatuan * 0.25;
+      diskon = diskon1 + diskon2 + diskon3;
+    }
+
+  } else if (sesiPembelian === "malam") {
+    // diskon bertingkat
+    if (jumlahBajuYangDiBeli <= 10) {
+      diskon = jumlahBajuYangDiBeli * hargaSatuan * 0.05;
+
+    } else if (jumlahBajuYangDiBeli <= 20) {
+      let diskon1 = 10 * hargaSatuan * 0.05;
+      let sisa = jumlahBajuYangDiBeli - 10;
+      let diskon2 = sisa * hargaSatuan * 0.10;
+      diskon = diskon1 + diskon2;
+
+    } else {
+      let diskon1 = 10 * hargaSatuan * 0.07;
+      let diskon2 = 10 * hargaSatuan * 0.15;
+      let sisa = jumlahBajuYangDiBeli - 20;
+      let diskon3 = sisa * hargaSatuan * 0.25;
+      diskon = diskon1 + diskon2 + diskon3;
+    }
+
+  } else {
+    // siang / non-member
+    diskon = 0;
+  }
+
+  let totalBayar = totalHargaTransaksi - diskon;
+
+  // simpan ke array
+  transaksiAkhir.push({
+    jenisBaju,
+    hargaSatuan,
+    jumlahBajuYangDiBeli,
+    sesiPembelian,
+    totalHargaTransaksi,
+    diskon,
+    totalBayar
+  });
+
+  totalTransaksi += totalHargaTransaksi;
+  totalDiskon += diskon;
+  totalPembayaranAkhir += totalBayar;
+
+  console.log(`Transaksi ke-${d + 1}`);
+  console.log("Total Harga :", totalHargaTransaksi);
+  console.log("Diskon :", diskon);
+  console.log("Total Bayar :", totalBayar);
+}
+
+// hasil akhir
+console.log("=== REKAP AKHIR PENJUALAN ===");
+console.log("Total Transaksi :", jumlahTransaksi);
+console.log("Total Diskon :", totalDiskon);
+console.log("Total Pembayaran :", totalPembayaranAkhir);
+console.log("Data Transaksi :", transaksiAkhir);
+
+
+						
+			
+			</script>
+		</body>
+</html>
